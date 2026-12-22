@@ -1,0 +1,138 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตอนที่ 6: ขั้นสูง จากการกู้คืนสู่ Cyber Resilience | LastSafe Blog</title><meta name="description" content="ตอนสุดท้ายพาเรื่องการกู้คืนขึ้นไปอยู่ในระดับการกำกับดูแลขององค์กร คือวัดผลได้ มีเจ้าของ และใช้ระบบอัตโนมัติช่วยได้โดยไม่เสียการควบคุม">
+<link rel="stylesheet" href="assets/blog.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">+</span><span><b>LastSafe</b><small>Self-healing agentic AI</small></span></a>
+<nav><a href="/">หน้าแรก</a><a href="./">บล็อก</a><a class="cta" href="/#pilot">สนใจติดต่อเรา</a></nav></div></header><main class="wrap"><article><p class="series"><a href="./">ซีรีส์สำรองและกู้คืนข้อมูล</a> · ตอนที่ 6 จาก 6</p><h1>ตอนที่ 6: ขั้นสูง จากการกู้คืนสู่ Cyber Resilience</h1><figure class="clip"><video controls preload="metadata" poster="video/ep6.jpg"><source src="video/ep6.mp4" type="video/mp4"></video><figcaption>คลิปสรุปตอนที่ 6 แบบสั้น</figcaption></figure><p>ระดับ: สูง · เหมาะกับ: CIO, CISO, คณะกรรมการบริหารความเสี่ยง และทีมสถาปัตยกรรม · อ่านราว 12 นาที</p>
+<p>ตอนสุดท้ายพาเรื่องการกู้คืนขึ้นไปอยู่ในระดับการกำกับดูแลขององค์กร คือวัดผลได้ มีเจ้าของ และใช้ระบบอัตโนมัติช่วยได้โดยไม่เสียการควบคุม</p>
+<h2 id="nist-csf-2.0-การกคนเปนหนงในหนาทหลก">NIST CSF 2.0: การกู้คืนเป็นหนึ่งในหน้าที่หลัก</h2>
+<p>กรอบ NIST Cybersecurity Framework 2.0 แบ่งงานเป็น 6 หน้าที่ คือ Govern, Identify, Protect, Detect, Respond และ Recover หมวด Recover มีสองกลุ่ม:</p>
+<ul>
+<li><p><strong>RC.RP (Incident Recovery Plan Execution):</strong> ลงมือกู้ตามแผน รวมถึง RC.RP-03 ที่กำหนดว่าต้องตรวจความถูกต้องของแบ็กอัปและสิ่งที่ใช้กู้ ก่อนนำมาใช้ ทั้งหาร่องรอยการโจมตีและไฟล์เสียหาย (<a href="https://ce.prod.cloudaware.com/frameworks/nist-csf-v2.0/rc-rp/03/">RC.RP-03</a>)</p></li>
+<li><p><strong>RC.CO (Incident Recovery Communication):</strong> สื่อสารความคืบหน้าการกู้คืนกับผู้เกี่ยวข้องทั้งภายในและภายนอก</p></li>
+</ul>
+<p>สิ่งที่เปลี่ยนในเวอร์ชัน 2.0 คือหน้าที่ Govern ซึ่งทำให้ความพร้อมกู้คืนเป็นเรื่องที่ผู้บริหารต้องกำกับ ไม่ใช่งานของทีมไอทีอย่างเดียว</p>
+<h2 id="ตวชวดทควรอยในรายงานผบรหาร">ตัวชี้วัดที่ควรอยู่ในรายงานผู้บริหาร</h2>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 30%" />
+<col style="width: 40%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ตัวชี้วัด</th>
+<th style="text-align: left;">บอกอะไร</th>
+<th style="text-align: left;">มาจาก</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">สัดส่วนระบบชั้น 1 ที่ซ้อมกู้ในไตรมาสที่ผ่านมา</td>
+<td style="text-align: left;">ความมั่นใจที่พิสูจน์แล้ว</td>
+<td style="text-align: left;">บันทึกการซ้อม (ตอนที่ 4)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">RTO จริงเทียบเป้า รายระบบ</td>
+<td style="text-align: left;">ช่องว่างระหว่างคำสัญญากับความสามารถจริง</td>
+<td style="text-align: left;">ผลการซ้อม</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">สัดส่วนข้อมูลชั้น 1 ที่มีสำเนา Immutable</td>
+<td style="text-align: left;">ความพร้อมรับแรนซัมแวร์</td>
+<td style="text-align: left;">ระบบแบ็กอัป</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">เวลาที่ใช้หาจุดกู้คืนที่สะอาด</td>
+<td style="text-align: left;">ความพร้อมในการตัดสินใจช่วงวิกฤต</td>
+<td style="text-align: left;">การซ้อมสถานการณ์ไซเบอร์</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ประเด็นค้างจากการซ้อมครั้งก่อน</td>
+<td style="text-align: left;">องค์กรเรียนรู้จริงหรือไม่</td>
+<td style="text-align: left;">ทะเบียนความเสี่ยง</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ธรรมาภบาล-ใครสงก-ใครหยดได">ธรรมาภิบาล: ใครสั่งกู้ ใครหยุดได้</h2>
+<ul>
+<li><p>กำหนดล่วงหน้าว่าใครมีอำนาจตัดสินใจเลือกจุดกู้คืน และใครอนุมัติให้ระบบกลับขึ้นใช้งาน</p></li>
+<li><p>การกระทำที่ทำลายหรือย้อนไม่ได้ เช่น ลบชุดแบ็กอัปหรือเขียนทับระบบจริง ต้องมีสองคนอนุมัติ</p></li>
+<li><p>บันทึกทุกการกระทำในรูปแบบที่แก้ย้อนหลังแล้วตรวจพบได้ เช่น log ที่เชื่อมกันด้วยค่า hash</p></li>
+<li><p>มีช่องทางหยุดฉุกเฉินที่ใช้ได้ทันที ทั้งกับคนและระบบอัตโนมัติ</p></li>
+</ul>
+<h2 id="การกคนอตโนมตดวย-ai-และขอบเขตทตองมคนคม">การกู้คืนอัตโนมัติด้วย AI และขอบเขตที่ต้องมีคนคุม</h2>
+<p>เมื่อผู้โจมตีเริ่มใช้เครื่องมืออัตโนมัติ การกู้คืนที่พึ่งคนล้วน ๆ มักตามไม่ทันในองค์กรที่มีหลายร้อยระบบ แนวคิดที่กำลังพัฒนาคือให้ AI ทำงานเป็นวงจรปิด ตั้งแต่เฝ้าระวังจนถึงตรวจผล โดยมีคนอนุมัติขั้นที่เสี่ยง</p>
+<figure>
+<img src="img/ep6-diagram1.png" alt="วงจรการกู้คืนแบบปิด 6 ขั้น · มีจุดอนุมัติโดยคนก่อนลงมือ" />
+<figcaption aria-hidden="true">วงจรการกู้คืนแบบปิด 6 ขั้น · มีจุดอนุมัติโดยคนก่อนลงมือ</figcaption>
+</figure>
+<p>วงจรการกู้คืนแบบปิด 6 ขั้น · มีจุดอนุมัติโดยคนก่อนลงมือ</p>
+<p>หลักคิดสำคัญคือ AI ต้องทำงานภายใต้นโยบายที่องค์กรกำหนด:</p>
+<ul>
+<li><p><strong>ระดับการทำงานอัตโนมัติปรับได้:</strong> เช่น เสนอแผนอย่างเดียว, ลงมือเมื่อคนอนุมัติ, หรือลงมือเองเฉพาะขั้นที่ย้อนกลับได้</p></li>
+<li><p><strong>สิทธิ์จำกัด:</strong> ระบบกู้คืนไม่ควรมีสิทธิ์ลบแบ็กอัป เพราะถ้าตัวมันถูกยึด จะกลายเป็นเครื่องมือทำลายเสียเอง</p></li>
+<li><p><strong>ข้อมูลอยู่ในองค์กร:</strong> ใช้ AI ที่รันภายใน เพื่อไม่ส่ง log หรือข้อมูลแบ็กอัปออกไปภายนอก</p></li>
+<li><p><strong>ตรวจก่อนคืนระบบเสมอ:</strong> ทุกผลการกู้ผ่าน Clean room ก่อน ไม่ว่าจะมาจากคนหรือ AI</p></li>
+</ul>
+<h2 id="lastsafe-อยตรงไหนของเรองน">LastSafe อยู่ตรงไหนของเรื่องนี้</h2>
+<p>LastSafe เป็นโครงการวิจัยของ Tunable Project ที่พัฒนาตามแนวทางข้างต้น ตามที่เว็บไซต์ระบุ ตัวระบบเชื่อมกับ SIEM, EDR, ไฮเปอร์ไวเซอร์ และระบบแบ็กอัปผ่าน API ที่มีอยู่ เลือกจุดกู้คืนที่สะอาดข้ามระบบที่พึ่งพากัน ตรวจผลใน Clean room และมีระดับอัตโนมัติ 3 ระดับ ปุ่มหยุดฉุกเฉิน กติกาสองคน และไม่มีสิทธิ์ลบแบ็กอัป (<a href="https://lastsafe.net">LastSafe</a>)</p>
+<p>เว็บไซต์ระบุเช่นกันว่าความสามารถเหล่านี้ยังอยู่ระหว่างวิจัยและพัฒนา ยังไม่ผ่านการทดสอบใน cyber range และตัวเลขในหน้าสาธิตเป็นตัวอย่าง</p>
+<h2 id="เคสสมมต-กลมคาปลกทซอมกคนแบบม-ai-ชวย">เคสสมมติ: กลุ่มค้าปลีกที่ซ้อมกู้คืนแบบมี AI ช่วย</h2>
+<p><em>เคสนี้เป็นตัวอย่างสมมติเพื่อการอธิบาย ไม่ได้อ้างอิงบริษัทจริงหรือผลทดสอบของผลิตภัณฑ์ใด</em></p>
+<p>กลุ่มค้าปลีกแห่งหนึ่งซ้อมสถานการณ์ว่าแรนซัมแวร์เข้ารหัสระบบสต็อก ระบบสมาชิก และ AD พร้อมกัน:</p>
+<ol type="1">
+<li><p>AI รวมเหตุจาก EDR และบันทึกแบ็กอัป แล้วเสนอจุดกู้คืนก่อนเวลาที่พบกิจกรรมผิดปกติครั้งแรก พร้อมเหตุผล</p></li>
+<li><p>หัวหน้าทีมกู้คืนตรวจเหตุผลแล้วอนุมัติลำดับ: AD ก่อน ตามด้วยฐานข้อมูลสต็อก แล้วจึงระบบสมาชิก</p></li>
+<li><p>ระบบกู้ลง Clean room สแกนหาไฟล์ผิดปกติ และทดสอบธุรกรรมตัวอย่าง</p></li>
+<li><p>พบบัญชีแปลกปลอมใน AD ที่กู้มา ระบบหยุดและเสนอจุดกู้คืนที่เก่ากว่า คนอนุมัติอีกครั้ง</p></li>
+<li><p>หลังผ่านการตรวจ ทีมคืนระบบทีละกลุ่ม และรายงานผู้บริหารตาม RC.CO</p></li>
+</ol>
+<p>บทเรียนของการซ้อมคือขั้นที่ 4 จุดกู้คืนแรกดูสะอาดแต่ไม่สะอาดจริง ถ้าไม่มีขั้นตรวจและจุดอนุมัติ ระบบที่ติดประตูหลังจะกลับขึ้นมาใหม่</p>
+<h2 id="เสนทางพฒนาความพรอมกคน">เส้นทางพัฒนาความพร้อมกู้คืน</h2>
+<table style="width:97%;">
+<colgroup>
+<col style="width: 32%" />
+<col style="width: 32%" />
+<col style="width: 32%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ระดับ</th>
+<th style="text-align: left;">ลักษณะ</th>
+<th style="text-align: left;">ตอนที่เกี่ยวข้อง</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 มีแบ็กอัป</td>
+<td style="text-align: left;">สำรองตามตารางเวลา ยังไม่เคยกู้จริง</td>
+<td style="text-align: left;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2 มีระบบ</td>
+<td style="text-align: left;">แบ่งชั้น มี RPO/RTO และสำเนานอกสถานที่</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 ทนทาน</td>
+<td style="text-align: left;">มีสำเนา Immutable แยกตัวตน และซ้อมกู้สม่ำเสมอ</td>
+<td style="text-align: left;">3, 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4 กู้ทั้งองค์กร</td>
+<td style="text-align: left;">Cyber vault, Clean room, แผนที่การพึ่งพา</td>
+<td style="text-align: left;">5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5 ปรับตัวได้</td>
+<td style="text-align: left;">ตัวชี้วัดระดับผู้บริหาร ระบบอัตโนมัติที่มีคนคุม</td>
+<td style="text-align: left;">6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="แหลงอางอง">แหล่งอ้างอิง</h2>
+<ul>
+<li><p><a href="https://ce.prod.cloudaware.com/frameworks/nist-csf-v2.0/rc-rp/03/">Cloudaware: NIST CSF 2.0 RC.RP-03</a></p></li>
+<li><p><a href="https://lastsafe.net">LastSafe: เว็บไซต์โครงการ (อ่านเมื่อ 22 ธ.ค. 2026)</a></p></li>
+</ul>
+</article><nav class="pager"><a href="ep5-enterprise-recovery.html">← ตอนที่ 5 องค์กรขนาดใหญ่</a><span></span></nav></main><footer><div class="wrap">© 2026 Tunable Project Co., Ltd. · LastSafe · <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></div></footer></body></html>

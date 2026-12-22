@@ -1,0 +1,40 @@
+:root{--red:#e5262b;--ink:#111418;--muted:#5b6470;--line:#e4e7eb;--soft:#f3f5f7;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1f4;--muted:#a7b0ba;--line:#2a3038;--soft:#171b21;--card:#13171c}body{background:#0d1014}}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Thai","Noto Sans Thai","Sarabun","Leelawadee UI",Tahoma,sans-serif;color:var(--ink);line-height:1.75;font-size:17px;background:#fff}
+a{color:var(--red)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:inherit;z-index:5;backdrop-filter:blur(6px)}
+header.top .wrap{max-width:1180px;display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}
+.brand .logo{width:34px;height:34px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:24px;line-height:1}
+.brand b{display:block;font-size:20px;line-height:1.1}.brand b{color:var(--red)}
+.brand small{display:block;font-size:12px;color:var(--muted)}
+header nav a{margin-left:20px;text-decoration:none;color:var(--ink);font-size:15px}
+header nav a.cta{background:var(--red);color:#fff;padding:8px 14px;border-radius:8px;font-weight:600}
+.series{color:var(--red);font-weight:600;font-size:14px;margin:32px 0 4px}
+.series a{text-decoration:none}
+h1{font-size:34px;line-height:1.3;margin:4px 0 20px}
+h2{font-size:24px;line-height:1.35;margin:40px 0 12px}
+.meta{color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+figure{margin:24px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.clip video{width:100%;border-radius:12px;background:#000;display:block}
+ul li input[type=checkbox]{margin-right:6px}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin:48px 0 0;padding:20px 0}
+.pager a{text-decoration:none;font-weight:600}
+.hero p{font-size:19px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin:24px 0 40px}
+.card{border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--card);display:flex;flex-direction:column;transition:transform .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--red)}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card .num{color:var(--red);font-weight:700;font-size:13px;margin:14px 16px 0}
+.card h2{font-size:18px;margin:4px 16px 6px}
+.card p{margin:0 16px 14px;font-size:14px;color:var(--muted)}
+.note{background:var(--soft);border-radius:14px;padding:4px 24px 12px;margin-bottom:40px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:24px 0;margin-top:40px}
+@media (max-width:640px){h1{font-size:26px}header nav a:not(.cta){display:none}}

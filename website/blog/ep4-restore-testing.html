@@ -1,0 +1,97 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตอนที่ 4: แบ็กอัปที่ไม่เคยทดสอบ คือแบ็กอัปที่ยังไม่มีอยู่จริง | LastSafe Blog</title><meta name="description" content="การทดสอบกู้คืนคือสิ่งเดียวที่พิสูจน์ได้ว่าแบ็กอัปใช้ได้จริง และเป็นสิ่งที่ถูกเลื่อนบ่อยที่สุด เคส GitLab ในตอนที่ 1 แสดงให้เห็นแล้วว่าแบ็กอัป 5 แบบที่">
+<link rel="stylesheet" href="assets/blog.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">+</span><span><b>LastSafe</b><small>Self-healing agentic AI</small></span></a>
+<nav><a href="/">หน้าแรก</a><a href="./">บล็อก</a><a class="cta" href="/#pilot">สนใจติดต่อเรา</a></nav></div></header><main class="wrap"><article><p class="series"><a href="./">ซีรีส์สำรองและกู้คืนข้อมูล</a> · ตอนที่ 4 จาก 6</p><h1>ตอนที่ 4: แบ็กอัปที่ไม่เคยทดสอบ คือแบ็กอัปที่ยังไม่มีอยู่จริง</h1><figure class="clip"><video controls preload="metadata" poster="video/ep4.jpg"><source src="video/ep4.mp4" type="video/mp4"></video><figcaption>คลิปสรุปตอนที่ 4 แบบสั้น</figcaption></figure><p>ระดับ: กลาง · เหมาะกับ: ทีมไอที ผู้จัดการความเสี่ยง และผู้ตรวจสอบภายใน · อ่านราว 10 นาที</p>
+<p>การทดสอบกู้คืนคือสิ่งเดียวที่พิสูจน์ได้ว่าแบ็กอัปใช้ได้จริง และเป็นสิ่งที่ถูกเลื่อนบ่อยที่สุด เคส GitLab ในตอนที่ 1 แสดงให้เห็นแล้วว่าแบ็กอัป 5 แบบที่ไม่เคยทดสอบ ช่วยได้น้อยกว่าที่ทุกคนคิด ตอนนี้ว่าด้วยวิธีซ้อมให้ได้ผลจริง โดยไม่กระทบระบบที่ใช้งานอยู่</p>
+<h2 id="ซอม-4-ระดบ-จากงายไปยาก">ซ้อม 4 ระดับ จากง่ายไปยาก</h2>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 34%" />
+<col style="width: 21%" />
+<col style="width: 24%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ระดับ</th>
+<th style="text-align: left;">ทำอะไร</th>
+<th style="text-align: left;">ความถี่ที่แนะนำ</th>
+<th style="text-align: left;">พิสูจน์อะไร</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1 กู้ไฟล์</td>
+<td style="text-align: left;">สุ่มกู้ไฟล์หรือโฟลเดอร์จากทุกปลายทาง</td>
+<td style="text-align: left;">รายเดือน</td>
+<td style="text-align: left;">ข้อมูลอ่านได้ กุญแจถอดรหัสได้</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2 กู้ทั้งระบบ</td>
+<td style="text-align: left;">กู้ VM หรือฐานข้อมูลลงเครือข่ายแยก แล้วเปิดแอปใช้งาน</td>
+<td style="text-align: left;">รายไตรมาสสำหรับระบบชั้น 1</td>
+<td style="text-align: left;">เวลากู้จริงเทียบ RTO</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 ซ้อมบนโต๊ะ</td>
+<td style="text-align: left;">ผู้บริหารและทีมเดินตามสถานการณ์สมมติทีละขั้น</td>
+<td style="text-align: left;">ปีละครั้ง</td>
+<td style="text-align: left;">ใครตัดสินใจอะไร สื่อสารกับใคร</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4 ซ้อมสถานการณ์ไซเบอร์</td>
+<td style="text-align: left;">กู้โดยสมมติว่า AD และคอนโซลแบ็กอัปหลักถูกยึด</td>
+<td style="text-align: left;">ปีละครั้ง</td>
+<td style="text-align: left;">กู้จากสำเนาแยกขาดได้จริงไหม</td>
+</tr>
+</tbody>
+</table>
+<p>ความถี่ในตารางเป็นจุดตั้งต้น องค์กรที่มีกฎเกณฑ์กำกับควรยึดตามข้อกำหนดของผู้กำกับก่อน หอสมุดแห่งชาติอังกฤษสรุปบทเรียนหลังถูกโจมตีว่าควรซ้อมแผนความต่อเนื่องสำหรับกรณีที่ทุกระบบล่มพร้อมกัน ไม่ใช่เฉพาะทีละบริการ (<a href="https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf">British Library</a>)</p>
+<h2 id="วงจรการซอมทไดผล">วงจรการซ้อมที่ได้ผล</h2>
+<figure>
+<img src="img/ep4-diagram1.png" alt="วงจรการซ้อมกู้คืน · 4 ขั้น 1 จุดตัดสินใจ" />
+<figcaption aria-hidden="true">วงจรการซ้อมกู้คืน · 4 ขั้น 1 จุดตัดสินใจ</figcaption>
+</figure>
+<p>วงจรการซ้อมกู้คืน · 4 ขั้น 1 จุดตัดสินใจ</p>
+<p>การซ้อมที่ "ไม่ผ่าน" คือการซ้อมที่มีค่าที่สุด เพราะเจอปัญหาในวันที่ยังแก้ได้ ไม่ใช่ในวันที่เกิดเหตุจริง</p>
+<h2 id="ตวชวดทควรเกบทกรอบ">ตัวชี้วัดที่ควรเก็บทุกรอบ</h2>
+<ul>
+<li><p><strong>RTO จริง:</strong> เวลาตั้งแต่เริ่มกู้จนผู้ใช้ทำงานได้ เทียบกับเป้า</p></li>
+<li><p><strong>RPO จริง:</strong> อายุของจุดกู้คืนที่ใช้ได้จริง ไม่ใช่ตามตารางเวลา</p></li>
+<li><p><strong>อัตรากู้สำเร็จ:</strong> จำนวนครั้งที่กู้ได้ครบถ้วน เทียบกับจำนวนครั้งที่ทดสอบ</p></li>
+<li><p><strong>ขั้นตอนที่ไม่อยู่ใน runbook:</strong> ทุกครั้งที่ต้อง "ถามคนที่รู้" คือจุดอ่อนที่ต้องเขียนเพิ่ม</p></li>
+</ul>
+<h2 id="runbook-ทใชไดในวนวกฤตตองมอะไร">Runbook ที่ใช้ได้ในวันวิกฤตต้องมีอะไร</h2>
+<ul>
+<li><p>ลำดับการกู้และระบบที่ต้องขึ้นก่อน เช่น AD, DNS, ฐานข้อมูล แล้วจึงแอป</p></li>
+<li><p>ที่เก็บกุญแจเข้ารหัส ไลเสนส์ และบัญชีฉุกเฉิน โดยไม่เขียนรหัสผ่านลงเอกสาร</p></li>
+<li><p>ผู้มีอำนาจตัดสินใจ และคนสำรองเมื่อติดต่อไม่ได้</p></li>
+<li><p>ช่องทางติดต่อที่ไม่พึ่งระบบที่ล่ม เช่น เบอร์โทรส่วนตัวและกลุ่มแชตนอกองค์กร</p></li>
+<li><p>สำเนาของ runbook ที่เปิดอ่านได้แม้เครือข่ายองค์กรล่ม เช่น ฉบับพิมพ์</p></li>
+</ul>
+<h2 id="เคสสมมต-ซอมก-erp-แลวใชเวลาเกนเปาหลายเทา">เคสสมมติ: ซ้อมกู้ ERP แล้วใช้เวลาเกินเป้าหลายเท่า</h2>
+<p><em>เคสนี้เป็นตัวอย่างสมมติเพื่อการอธิบาย ไม่ได้อ้างอิงบริษัทจริง</em></p>
+<p>บริษัทโลจิสติกส์แห่งหนึ่งตั้ง RTO ของ ERP ไว้ 4 ชั่วโมง แบ็กอัปรายงานว่าสำเร็จทุกคืน เมื่อซ้อมกู้ลงเครือข่ายแยกครั้งแรก ทีมใช้เวลา 13 ชั่วโมง สาเหตุหลักมาจากสิ่งที่ไม่ใช่ตัวข้อมูล:</p>
+<ol type="1">
+<li><p>ฐานข้อมูลต้องใช้บัญชีโดเมน แต่เครือข่ายแยกไม่มี AD ทีมต้องกู้ AD ก่อนโดยไม่ได้วางแผนไว้</p></li>
+<li><p>เซิร์ฟเวอร์ไลเสนส์ของ ERP ไม่อยู่ในงานสำรอง</p></li>
+<li><p>Runbook ยังใช้ IP ชุดเดิมก่อนย้ายห้องเซิร์ฟเวอร์</p></li>
+<li><p>คนที่รู้ว่ากุญแจเข้ารหัสอยู่ที่ไหนลาพักร้อน</p></li>
+</ol>
+<p>หลังแก้ทั้ง 4 ข้อและซ้อมรอบที่สอง เวลาลดเหลือ 5 ชั่วโมง ผู้บริหารจึงตัดสินใจได้อย่างมีข้อมูลว่าจะลงทุนเพิ่มเพื่อให้ถึง 4 ชั่วโมง หรือปรับเป้าเป็น 6 ชั่วโมง</p>
+<h2 id="เชกลสตกอนไปตอนท-5">เช็กลิสต์ก่อนไปตอนที่ 5</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />มีตารางซ้อมทั้ง 4 ระดับพร้อมเจ้าของ</label></p></li>
+<li><p><label><input type="checkbox" />มีเครือข่ายแยกสำหรับกู้ทดสอบ</label></p></li>
+<li><p><label><input type="checkbox" />บันทึก RTO และ RPO จริงทุกรอบและรายงานผู้บริหาร</label></p></li>
+<li><p><label><input type="checkbox" />Runbook อ่านได้แม้เครือข่ายล่ม</label></p></li>
+</ul>
+<p>ตอนที่ 5 จะขยายหลักเหล่านี้ไปสู่องค์กรขนาดใหญ่ ที่ต้องกู้หลายร้อยระบบที่พึ่งพากัน</p>
+<h2 id="แหลงอางอง">แหล่งอ้างอิง</h2>
+<ul>
+<li><p><a href="https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf">British Library: Cyber incident review (8 มี.ค. 2024)</a></p></li>
+<li><p><a href="https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/">GitLab: Postmortem of database outage of January 31 (10 ก.พ. 2017)</a></p></li>
+<li><p><a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA, MS-ISAC, NSA, FBI: #StopRansomware Guide (ก.ย. 2023)</a></p></li>
+</ul>
+</article><nav class="pager"><a href="ep3-ransomware-backup.html">← ตอนที่ 3 แรนซัมแวร์</a><a href="ep5-enterprise-recovery.html">ตอนที่ 5 องค์กรขนาดใหญ่ →</a></nav></main><footer><div class="wrap">© 2026 Tunable Project Co., Ltd. · LastSafe · <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></div></footer></body></html>

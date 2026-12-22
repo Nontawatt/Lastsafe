@@ -1,0 +1,90 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ตอนที่ 5: องค์กรขนาดใหญ่ กู้คืนทั้งระบบ ไม่ใช่ทีละเครื่อง | LastSafe Blog</title><meta name="description" content="ในองค์กรขนาดใหญ่ คำถามเปลี่ยนจาก \&quot;มีแบ็กอัปไหม\&quot; เป็น \&quot;กู้อะไรก่อน จากจุดไหนที่สะอาด และกู้ลงบนอะไร\&quot; เพราะระบบนับร้อยพึ่งพากัน และการกู้ผิดลำดับทำใ">
+<link rel="stylesheet" href="assets/blog.css"></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/"><span class="logo">+</span><span><b>LastSafe</b><small>Self-healing agentic AI</small></span></a>
+<nav><a href="/">หน้าแรก</a><a href="./">บล็อก</a><a class="cta" href="/#pilot">สนใจติดต่อเรา</a></nav></div></header><main class="wrap"><article><p class="series"><a href="./">ซีรีส์สำรองและกู้คืนข้อมูล</a> · ตอนที่ 5 จาก 6</p><h1>ตอนที่ 5: องค์กรขนาดใหญ่ กู้คืนทั้งระบบ ไม่ใช่ทีละเครื่อง</h1><figure class="clip"><video controls preload="metadata" poster="video/ep5.jpg"><source src="video/ep5.mp4" type="video/mp4"></video><figcaption>คลิปสรุปตอนที่ 5 แบบสั้น</figcaption></figure><p>ระดับ: กลางถึงสูง · เหมาะกับ: องค์กรขนาดใหญ่ สถาบันการเงิน หน่วยงานโครงสร้างพื้นฐานสำคัญ · อ่านราว 12 นาที</p>
+<p>ในองค์กรขนาดใหญ่ คำถามเปลี่ยนจาก "มีแบ็กอัปไหม" เป็น "กู้อะไรก่อน จากจุดไหนที่สะอาด และกู้ลงบนอะไร" เพราะระบบนับร้อยพึ่งพากัน และการกู้ผิดลำดับทำให้เสียเวลาหลายวัน</p>
+<h2 id="สามกลไกทมกถกเขาใจวาเปนสงเดยวกน">สามกลไกที่มักถูกเข้าใจว่าเป็นสิ่งเดียวกัน</h2>
+<table style="width:98%;">
+<colgroup>
+<col style="width: 26%" />
+<col style="width: 27%" />
+<col style="width: 43%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">กลไก</th>
+<th style="text-align: left;">รับมืออะไรได้ดี</th>
+<th style="text-align: left;">จุดอ่อน</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Replication ไปไซต์ DR</td>
+<td style="text-align: left;">ไฟไหม้ ไฟดับ ฮาร์ดแวร์เสีย ต้องการ RTO สั้น</td>
+<td style="text-align: left;">คัดลอกความเสียหายจากการเข้ารหัสหรือลบไปด้วย</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">แบ็กอัปตามรอบ</td>
+<td style="text-align: left;">ลบผิด ไฟล์เสีย ย้อนกลับไปจุดเวลาก่อนหน้า</td>
+<td style="text-align: left;">ถ้าอยู่ในโดเมนเดียวกับระบบจริง ถูกลบได้</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Cyber vault</td>
+<td style="text-align: left;">แรนซัมแวร์ ผู้ดูแลระบบถูกยึด ความผิดพลาดระดับผู้ให้บริการ</td>
+<td style="text-align: left;">RPO ยาวกว่า และต้องมีที่ให้กู้ลง</td>
+</tr>
+</tbody>
+</table>
+<p>องค์กรขนาดใหญ่ควรมีทั้งสาม เพราะแต่ละตัวปิดจุดอ่อนของอีกตัว</p>
+<h2 id="สถาปตยกรรมการกคนสำหรบองคกรขนาดใหญ">สถาปัตยกรรมการกู้คืนสำหรับองค์กรขนาดใหญ่</h2>
+<figure>
+<img src="img/ep5-diagram1.png" alt="Network diagram องค์กรขนาดใหญ่ · ศูนย์ข้อมูลหลัก, ไซต์ DR, Cyber vault, Clean room, ผู้ให้บริการรายที่สอง" />
+<figcaption aria-hidden="true">Network diagram องค์กรขนาดใหญ่ · ศูนย์ข้อมูลหลัก, ไซต์ DR, Cyber vault, Clean room, ผู้ให้บริการรายที่สอง</figcaption>
+</figure>
+<p>Network diagram องค์กรขนาดใหญ่ · ศูนย์ข้อมูลหลัก, ไซต์ DR, Cyber vault, Clean room, ผู้ให้บริการรายที่สอง</p>
+<p>ไซต์ DR ช่วยให้กลับมาเร็วเมื่ออาคารหรืออุปกรณ์เสีย ส่วนเหตุไซเบอร์ต้องกู้จาก Cyber vault ผ่าน Clean room และข้อมูล SaaS กับคลาวด์ควรมีสำเนาอยู่กับผู้ให้บริการรายที่สองที่ใช้บัญชีผู้ดูแลคนละชุด</p>
+<h2 id="clean-room-คออะไร-และทำไมตองม">Clean room คืออะไร และทำไมต้องมี</h2>
+<p>Clean room (หรือ Isolated Recovery Environment) คือพื้นที่แยกจากเครือข่ายจริง ใช้กู้ระบบขึ้นมาตรวจก่อนคืนสู่การใช้งาน สิ่งที่ตรวจได้แก่:</p>
+<ul>
+<li><p>มัลแวร์และเครื่องมือผู้โจมตีที่ติดมากับจุดกู้คืน</p></li>
+<li><p>บัญชีผู้ใช้ งานตามกำหนดเวลา หรือการตั้งค่าที่ถูกเพิ่มโดยผู้โจมตี</p></li>
+<li><p>ความครบถ้วนของข้อมูล และแอปทำงานได้จริง</p></li>
+</ul>
+<p>กรอบ NIST CSF 2.0 เขียนเรื่องนี้ไว้ในหมวด Recover ว่าต้องตรวจความถูกต้องของแบ็กอัปก่อนใช้กู้ (RC.RP-03) รายละเอียดอยู่ในตอนที่ 6</p>
+<h2 id="กตามลำดบการพงพา">กู้ตามลำดับการพึ่งพา</h2>
+<figure>
+<img src="img/ep5-diagram2.png" alt="ลำดับการกู้คืนหลังเหตุไซเบอร์ · 6 ขั้น" />
+<figcaption aria-hidden="true">ลำดับการกู้คืนหลังเหตุไซเบอร์ · 6 ขั้น</figcaption>
+</figure>
+<p>ลำดับการกู้คืนหลังเหตุไซเบอร์ · 6 ขั้น</p>
+<p>ก่อนเกิดเหตุ องค์กรควรมีแผนที่การพึ่งพา (Dependency map) ว่าแต่ละแอปต้องใช้ฐานข้อมูล บัญชี และบริการเครือข่ายตัวไหน ปัญหาที่พบบ่อยคือกู้แต่ละระบบจากคนละจุดเวลา จนข้อมูลข้ามระบบไม่ตรงกัน เช่น คำสั่งซื้อมีใน ERP แต่ไม่มีในระบบคลังสินค้า</p>
+<h2 id="เคสจรง-หอสมดแหงชาตองกฤษ-british-library-ป-2023">เคสจริง: หอสมุดแห่งชาติอังกฤษ (British Library) ปี 2023</h2>
+<p>วันที่ 28 ตุลาคม 2023 หอสมุดแห่งชาติอังกฤษตรวจพบการโจมตีของกลุ่มแรนซัมแวร์ Rhysida ตามรายงานที่หอสมุดเผยแพร่เอง (<a href="https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf">British Library</a>):</p>
+<ul>
+<li><p><strong>ทางเข้า:</strong> น่าจะเป็นเซิร์ฟเวอร์ Terminal Services ที่ไม่ได้ใช้ MFA</p></li>
+<li><p><strong>ข้อมูลรั่ว:</strong> ราว 600 GB และถูกนำไปเผยแพร่หลังหอสมุดไม่จ่ายค่าไถ่</p></li>
+<li><p><strong>เซิร์ฟเวอร์:</strong> ถูกเข้ารหัสหรือทำลายจำนวนมาก เพื่อขัดขวางการกู้คืน</p></li>
+<li><p><strong>สิ่งที่รอด:</strong> สำเนาของคลังสะสมดิจิทัลและ metadata</p></li>
+<li><p><strong>ทำไมกู้ช้า:</strong> ไม่มีโครงสร้างพื้นฐานที่ใช้กู้ลงได้ และระบบเก่าหลายตัวกู้ในรูปแบบเดิมไม่ได้ เพราะผู้ผลิตเลิกสนับสนุนหรือรันบนโครงสร้างใหม่ไม่ได้</p></li>
+</ul>
+<p>หอสมุดสรุปบทเรียนไว้เองว่าระบบ legacy "ไม่เพียงดูแลและป้องกันยาก แต่กู้คืนยากมาก" และความสามารถในการกู้คืนอย่างรวดเร็วเป็นสิ่งจำเป็น เพราะการโจมตีที่สำเร็จเป็นเรื่อง "เมื่อไหร่" ไม่ใช่ "ถ้า"</p>
+<p><strong>บทเรียน:</strong> แบ็กอัปข้อมูลอย่างเดียวไม่พอ องค์กรต้องมีแผนสร้างโครงสร้างพื้นฐานใหม่ และต้องรู้ว่าระบบไหนกู้ไม่ได้และต้องย้ายหรือสร้างใหม่</p>
+<h2 id="เคสจรง-unisuper-กบ-google-cloud-ป-2024">เคสจริง: UniSuper กับ Google Cloud ปี 2024</h2>
+<p>UniSuper กองทุนบำเหน็จบำนาญในออสเตรเลีย ใช้บริการ Private Cloud บน Google Cloud แบบมีสำเนาสองภูมิภาค แถลงการณ์ร่วมลงวันที่ 8 พฤษภาคม 2024 ระบุว่าการตั้งค่าผิดพลาดระหว่างจัดเตรียมบริการทำให้ subscription ถูกลบ และการลบเกิดทั้งสองภูมิภาค สิ่งที่ช่วยได้คือแบ็กอัปที่ UniSuper เก็บไว้กับผู้ให้บริการอีกราย ซึ่งแถลงการณ์ระบุว่าช่วยลดการสูญหายของข้อมูล (<a href="https://unisuper.com.au/about-us/media-centre/2024/a-joint-statement-from-unisuper-and-google-cloud">UniSuper และ Google Cloud</a>)</p>
+<p><strong>บทเรียน:</strong> สำเนาหลายภูมิภาคภายใต้บัญชีเดียวกันยังหายพร้อมกันได้ สำเนาที่ช่วยได้คือสำเนาที่อยู่คนละผู้ให้บริการและคนละอำนาจผู้ดูแล</p>
+<h2 id="เชกลสตกอนไปตอนท-6">เช็กลิสต์ก่อนไปตอนที่ 6</h2>
+<ul class="task-list">
+<li><p><label><input type="checkbox" />มีทั้งไซต์ DR, แบ็กอัปตามรอบ และ Cyber vault</label></p></li>
+<li><p><label><input type="checkbox" />มี Clean room ที่พร้อมใช้ ไม่ต้องจัดหาตอนเกิดเหตุ</label></p></li>
+<li><p><label><input type="checkbox" />มีแผนที่การพึ่งพาและลำดับการกู้ที่ทดสอบแล้ว</label></p></li>
+<li><p><label><input type="checkbox" />รู้ว่าระบบ legacy ตัวไหนกู้ไม่ได้ และมีแผนรองรับ</label></p></li>
+<li><p><label><input type="checkbox" />ข้อมูลคลาวด์และ SaaS มีสำเนาอยู่กับผู้ให้บริการรายที่สอง</label></p></li>
+</ul>
+<h2 id="แหลงอางอง">แหล่งอ้างอิง</h2>
+<ul>
+<li><p><a href="https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf">British Library: Cyber incident review (8 มี.ค. 2024)</a></p></li>
+<li><p><a href="https://www.bl.uk/stories/blogs/posts/learning-lessons-from-the-cyber-attack">British Library: Learning lessons from the cyber-attack (8 มี.ค. 2024)</a></p></li>
+<li><p><a href="https://unisuper.com.au/about-us/media-centre/2024/a-joint-statement-from-unisuper-and-google-cloud">UniSuper และ Google Cloud: A joint statement (8 พ.ค. 2024)</a></p></li>
+</ul>
+</article><nav class="pager"><a href="ep4-restore-testing.html">← ตอนที่ 4 ทดสอบการกู้คืน</a><a href="ep6-cyber-resilience.html">ตอนที่ 6 ขั้นสูง →</a></nav></main><footer><div class="wrap">© 2026 Tunable Project Co., Ltd. · LastSafe · <a href="/privacy.html">นโยบายความเป็นส่วนตัว</a></div></footer></body></html>
